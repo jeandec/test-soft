@@ -1,0 +1,93 @@
+company_name,email,phone,code_naf,address,city,postal_code,insee_siren,insee_siege_siret
+Tech Corp,techcorp@pro.fr,+1-991-538-3566,32186Z,63 rue Victor Hugo,Saint-Étienne,68447,298665358,12345678901234
+Innovation Plus,innovationplus@gmail.com,+44 97 1467 9989,92439Z,79 rue Jean Jaurès,Paris,95237,162313981,29320251773797
+Tech Innovation,techcorp@pro.fr,0857 46 94 27 94,74691Z,145 rue Jean Jaurès,Marseille,35106,320994989,39352012198031
+Services Expert,test@,03.62.62.14.40,62.01Z,73 rue Jean Jaurès,Bordeaux,71385,215555728,44768421623785
+Techno Solutions,technosolutions@entreprise.com,+1-784-998-7955,68123Z,15 rue de la République,Rennes,37479,780912313,16346632475632
+Pro Services,proservices@entreprise.com,+33 8 77 78 66 93,58341Z,125 rue Victor Hugo,Bordeaux,60109,374562794,18122036050766
+Tech Innovation,techinnovation@entreprise.com,+44 27 4441 7226,18604Z,9 rue Gambetta,Lyon,90523,571320329,70049893675017
+Services Digital,servicesdigital@entreprise.com,0133 15 14 17 45,58934Z,147 rue Gambetta,Rennes,67501,908590393,87169479002563
+Business Pro,technosolutions@entreprise.com,0927 28 17 37 32,65445Z,112 rue Victor Hugo,Bordeaux,42082,ABC123456,48442161128350
+Expert Conseil,expertconseil@outlook.com,+33855201689,27213Z,6 rue Victor Hugo,Saint-Étienne,12607,738252966,23388526575717
+Conseil Pro,expertconseil@outlook.com,0190 62 88 73 13,86564Z,74 rue de Paris,Reims,96859,943035838,19821487893859
+Expert Conseil,expertconseil@pro.fr,+33 2 80 70 41 40,62.01Z,51 rue Victor Hugo,Montpellier,44369,149835691,45501504318562
+Services Pro,servicespro@gmail.com,+33585991344,62204Z,73 rue Gambetta,Paris,53503,483134731,ABC12345678901
+Digital Agency,digitalagency@entreprise.com,+33629129260,26697Z,137 rue Jean Jaurès,Paris,23837,789372545,88091625786667
+Solutions Pro,solutionspro@outlook.com,0717 59 31 85 17,10856Z,33 rue de Paris,Lyon,65609,600743004,18115706532707
+Services Expert,servicesexpert@outlook.com,+44 54 2180 8112,14142Z,135 rue Gambetta,Marseille,72426,373986171,31274523089825
+Tech Services,techservices@gmail.com,+44 55 2091 3501,79256Z,37 rue de Paris,Marseille,35349,279025470,98194550940908
+Innovation Plus,innovationplus@gmail.com,+33957105132,39357Z,2 rue Jean Jaurès,Lille,90809,159809069,61083669045857
+Solutions Pro,solutionspro@outlook.com,+44 95 9227 6659,,41 rue Gambetta,Montpellier,61505,ABC123456,
+Tech Innovation,techinnovation@outlook.com,+1-683-910-2070,6201Z,130 rue Victor Hugo,Montpellier,90064,943092824,65211144133120
+Digital Solutions,digitalsolutions@gmail.com,+44 25 4610 6466,6201Z,51 rue Victor Hugo,Toulouse,23922,191403737,67260011378690
+Pro Expertise,proexpertise@company.fr,02.96.98.48.37,93341Z,164 rue Victor Hugo,Lille,68322,ABC123456,11330435569106
+Expert Conseil,expertconseil@gmail.com,+44 94 8904 1416,90836Z,193 rue de Paris,Lille,11695,660824339,65244778955282
+Digital Agency,digitalagency@pro.fr,+44 38 5204 9479,63738Z,30 rue Jean Jaurès,Paris,97348,1234567890,11929361787791
+Pro Services,proservices@gmail.com,+1-965-994-5315,12345,126 rue de la République,Lyon,30054,861450495,97553143205832
+Business Solutions,businesssolutions@entreprise.com,+33 4 45 80 81 66,6201Z,15 rue de Paris,Le Havre,77171,792772565,19998563044303
+Techno Solutions,technosolutions@gmail.com,0649 63 32 83 38,78985Z,91 rue de Paris,Nantes,68442,246474315,83580322577773
+Services Expert,technosolutions@entreprise.com,+33327878450,20953Z,198 rue de Paris,Lyon,82496,1234567890,12345678901234
+Pro Expertise,proexpertise@company.fr,0758 44 93 22 22,18702Z,110 rue de la République,Montpellier,94206,521598965,96131817183963
+Pro Services,proservices@pro.fr,08.21.85.27.96,12345,75 rue de Paris,Montpellier,44595,806628930,75811679208391
+Expertise & Co,test@,+33 7 48 42 56 77,69623Z,139 rue de Paris,Rennes,11206,1234567890,33768659600312
+Services Expert,innovationplus@gmail.com,+33184188154,95715Z,135 rue de Paris,Marseille,93047,970046130,97456272883754
+Innovation Plus,innovationplus@gmail.com,+1-360-991-5080,49272Z,25 rue de Paris,Saint-Étienne,10337,992449049,80175852643405
+Services Digital,spaces in@email.com,+1-885-235-1903,55584Z,77 rue de la République,Toulouse,28749,314446415,
+Services Expert,servicesexpert@company.fr,+33285328178,6201Z,52 rue Gambetta,Paris,38561,924297602,53554100135484
+Expert Tech,technosolutions@entreprise.com,0846 80 69 68 17,85611Z,100 rue Jean Jaurès,Le Havre,46532,543723897,90125038906292
+Digital Agency,digitalagency@entreprise.com,+33923327274,51557Z,90 rue de Paris,Strasbourg,88192,441755332,14994015238908
+Expert Conseil,expertconseil@company.fr,+1-292-492-5686,90391Z,66 rue de la République,Montpellier,94328,358403443,91750913591936
+Pro Services,proservices@gmail.com,+1-528-569-1116,14843Z,78 rue de Paris,Nice,86180,606314687,12179636909068
+Pro Expertise,proexpertise@entreprise.com,01.54.76.70.28,26167Z,184 rue Gambetta,Paris,82425,468538166,99307865629234
+Techno Solutions,servicespro@gmail.com,02.17.76.41.51,ABC123,61 rue de Paris,Lyon,80370,387659598,58662398171784
+Services Pro,servicespro@gmail.com,+44 57 3449 1948,35563Z,35 rue Jean Jaurès,Reims,46350,265951387,49526477953616
+Tech Innovation,proservices@pro.fr,0665 35 20 12 71,85471Z,99 rue Gambetta,Le Havre,59451,231224169,16364180759285
+Pro Expertise,digitalagency@pro.fr,+44 81 6720 6235,34816Z,195 rue de Paris,Nice,90782,149635767,98452934869351
+Techno Solutions,technosolutions@company.fr,+33 5 90 97 71 13,33401Z,74 rue Victor Hugo,Nantes,27289,884640532,23227343512363
+Innovation Plus,innovationplus@pro.fr,+1-765-609-8261,6201,18 rue de la République,Lyon,25054,913514313,
+Pro Services,proservices@outlook.com,+44 58 7363 1504,ABC123,152 rue Jean Jaurès,Lille,43207,446000982,61991367912654
+Tech Services,techservices@company.fr,+44 72 1513 2138,44885Z,69 rue de Paris,Montpellier,70402,12345678,14642923307015
+Innovation Tech,test@,02.10.79.79.62,73313Z,1 rue de Paris,Toulouse,27018,593942897,22363532301283
+Services Expert,test@,+33232602395,88657Z,107 rue Gambetta,Strasbourg,62805,975816164,87575424268610
+Tech Services,expertconseil@pro.fr,+1-896-972-3007,47611Z,104 rue de Paris,Marseille,79708,386281242,69660137021403
+Pro Services,proservices@entreprise.com,+1-745-772-7146,19321Z,80 rue Victor Hugo,Marseille,59949,477270996,28783380185828
+Expert Tech,experttech@entreprise.com,09.19.20.74.65,34838Z,18 rue Victor Hugo,Montpellier,13382,185807753,56805708793545
+Conseil Pro,conseilpro@company.fr,0526 82 26 50 58,12345,107 rue de Paris,Le Havre,81838,207775915,42999192812992
+Expert Tech,experttech@pro.fr,+33 4 43 61 26 32,96905Z,140 rue de Paris,Toulouse,68176,12345678,72257371512382
+Innovation Plus,innovationplus@gmail.com,+33 2 71 49 61 85,58505Z,47 rue Jean Jaurès,Bordeaux,28426,490765097,83737133721765
+Digital Agency,test@,+44 71 1017 5349,63164Z,16 rue Victor Hugo,Strasbourg,84288,420864660,88218506364981
+Pro Services,proservices@entreprise.com,0463 76 84 59 74,10436Z,39 rue Gambetta,Reims,93118,682090192,55774389452302
+Tech Innovation,techinnovation@gmail.com,04.24.58.35.21,50973Z,27 rue Victor Hugo,Rennes,40044,824960527,27434487000361
+Expert Tech,experttech@outlook.com,+33610193769,92107Z,97 rue Gambetta,Nantes,88808,685511973,85534592297966
+Expertise & Co,test@,0996 18 49 27 54,35835Z,141 rue de Paris,Marseille,54795,837689073,12506922483616
+Services Digital,servicesdigital@pro.fr,+1-534-780-7617,12345,198 rue Victor Hugo,Paris,79003,375510460,60498370144598
+Pro Expertise,proexpertise@company.fr,04.65.77.64.65,69187Z,186 rue Victor Hugo,Nantes,59191,427745392,30728672512388
+Tech Services,techservices@entreprise.com,0993 87 80 73 59,94991Z,143 rue de la République,Paris,28075,852893819,57330426821579
+Expert Conseil,expertconseil@company.fr,+44 84 4170 8261,78302Z,192 rue Jean Jaurès,Strasbourg,81971,837773450,
+Services Digital,servicesdigital@entreprise.com,0371 48 33 11 52,53512Z,50 rue de Paris,Strasbourg,63789,963033762,82284444092827
+Techno Solutions,technosolutions@outlook.com,+1-652-217-6785,93145Z,34 rue Gambetta,Saint-Étienne,48966,682772018,25275801876963
+Services Expert,servicesexpert@company.fr,0866 57 91 34 21,44107Z,28 rue Victor Hugo,Montpellier,15594,221949983,28627123751464
+Innovation Plus,innovationplus@entreprise.com,+33625142631,67517Z,71 rue Gambetta,Reims,40840,163598356,44956673615943
+Pro Services,proservices@entreprise.com,+44 29 3545 7427,80167Z,27 rue de la République,Paris,ABCDE,839205361,42846908454672
+Tech Services,techinnovation@gmail.com,+1-232-680-4316,60579Z,110 rue Victor Hugo,Reims,32031,906713533,55753159815775
+Digital Agency,digitalagency@outlook.com,01.61.87.19.47,59463Z,92 rue de la République,Marseille,94152,,17866921085390
+Expertise & Co,expertiseco@company.fr,+44 55 6808 2115,92341Z,65 rue Victor Hugo,Montpellier,10495,,13869061436520
+Expert Tech,experttech@entreprise.com,+33 1 93 63 32 41,59771Z,181 rue de la République,Bordeaux,20060,,62199739873586
+Tech Innovation,techinnovation@outlook.com,06.38.51.76.18,35336Z,47 rue Jean Jaurès,Montpellier,62692,,45117721325625
+Services Expert,servicesexpert@entreprise.com,+33 3 36 25 67 20,28879Z,189 rue de Paris,Lille,98381,951023559,49138572810186
+Tech Corp,techcorp@outlook.com,07.51.37.34.56,24725Z,19 rue de Paris,Le Havre,22389,482152217,75913314583936
+Tech Innovation,techinnovation@gmail.com,+1-617-756-2876,50134Z,24 rue de la République,Lyon,33271,435865501,84716697631694
+Digital Agency,@domain.com,+44 43 7710 9448,39656Z,106 rue de la République,Toulouse,61598,767994193,21955925334012
+Business Solutions,businesssolutions@company.fr,+44 60 4983 1266,74641Z,107 rue de la République,Le Havre,28191,767883410,96807737651800
+Tech Corp,invalid.email,+33612379768,97828Z,148 rue Victor Hugo,Marseille,57487,464407290,ABC12345678901
+Tech Innovation,techinnovation@outlook.com,+1-770-409-3063,15637Z,128 rue Victor Hugo,Paris,61833,,12719140171015
+Tech Corp,techcorp@company.fr,+33 4 96 72 47 74,ABC123,17 rue de Paris,Toulouse,65654,478388837,37693553670063
+Pro Expertise,proexpertise@gmail.com,+1-671-838-5027,77517Z,153 rue Gambetta,Paris,60401,141620705,15950714231000
+Innovation Tech,innovationtech@pro.fr,0526 26 84 63 38,33573Z,195 rue de la République,Lille,57111,796149585,96513751362221
+Innovation Tech,innovationtech@pro.fr,+33 3 34 97 93 93,30506Z,158 rue Gambetta,Nice,69549,229512412,26869289936008
+Tech Innovation,no-at-sign.com,0859 13 83 79 55,60291Z,149 rue Gambetta,Reims,60664,492331461,30479199164652
+Tech Services,techservices@entreprise.com,+1-797-376-6537,93391Z,154 rue Jean Jaurès,Nantes,89447,636841273,63234167087951
+Solutions Pro,test@,+33 5 22 87 63 31,76481Z,28 rue de Paris,Lille,84043,772048103,40915049090829
+Innovation Plus,innovationplus@outlook.com,03.11.51.92.31,49651Z,158 rue de Paris,Toulouse,13973,981450478,24742043043403
+Business Solutions,businesssolutions@pro.fr,0492 51 96 94 98,25529Z,55 rue de la République,Paris,57950,962321524,54722091223312
+Business Solutions,businesssolutions@company.fr,+33 5 24 85 49 93,39618Z,79 rue de Paris,Saint-Étienne,76966,211439017,89010334203279

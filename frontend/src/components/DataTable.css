@@ -1,0 +1,129 @@
+.data-table-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.data-table-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #404040;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.data-table-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.data-table-info {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.data-table-wrapper {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table thead {
+  position: sticky;
+  top: 0;
+  background-color: #2d2d2d;
+  z-index: 10;
+}
+
+.data-table th {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 2px solid #404040;
+  background-color: #2d2d2d;
+}
+
+.data-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.data-table th.sortable:hover {
+  background-color: #353535;
+}
+
+.data-table th > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.data-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #2d2d2d;
+  color: #e0e0e0;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+  background-color: #252525;
+}
+
+.data-table-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+  font-size: 1.1rem;
+}
+
+.data-table-pagination {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #404040;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.data-table-pagination button {
+  padding: 0.5rem 1rem;
+  background-color: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 4px;
+  color: #e0e0e0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.data-table-pagination button:hover:not(:disabled) {
+  background-color: #353535;
+  border-color: #505050;
+}
+
+.data-table-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.data-table-pagination span {
+  color: #888;
+  font-size: 0.9rem;
+}
+

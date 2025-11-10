@@ -1,0 +1,81 @@
+.file-selector {
+  position: relative;
+  flex: 1;
+  max-width: 500px;
+}
+
+.file-selector-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.file-selector-button:hover:not(:disabled) {
+  background-color: #353535;
+  border-color: #505050;
+}
+
+.file-selector-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.arrow {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.file-selector-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.5rem;
+  background-color: #2d2d2d;
+  border: 1px solid #404040;
+  border-radius: 6px;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.file-selector-item {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #404040;
+  transition: background-color 0.2s;
+}
+
+.file-selector-item:last-child {
+  border-bottom: none;
+}
+
+.file-selector-item:hover {
+  background-color: #353535;
+}
+
+.file-selector-item.selected {
+  background-color: #404040;
+}
+
+.file-name {
+  font-weight: 500;
+  color: #e0e0e0;
+  margin-bottom: 0.25rem;
+}
+
+.file-info {
+  font-size: 0.85rem;
+  color: #888;
+}
+
