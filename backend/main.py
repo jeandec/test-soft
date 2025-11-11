@@ -14,11 +14,28 @@ import json
 import os
 import re
 import ast
+import logging
+import uuid
+from datetime import datetime
+from time import time
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
 # Charger les variables d'environnement
 load_dotenv()
+
+# Configuration du logging pour les requêtes
+QUERIES_LOG_DIR = Path(__file__).parent / "logs"
+QUERIES_LOG_DIR.mkdir(exist_ok=True)
+QUERIES_LOG_FILE = QUERIES_LOG_DIR / "queries.jsonl"
+
+# Logger pour les requêtes (format JSONL pour faciliter l'analyse)
+queries_logger = logging.getLogger("queries")
+queries_logger.setLevel(logging.INFO)
+queries_handler = logging.FileHandler(QUERIES_LOG_FILE, encoding='utf-8')
+queries_handler.setFormatter(logging.Formatter('%(message)s'))
+queries_logger.addHandler(queries_handler)
+queries_logger.propagate = False
 
 # Initialiser Claude
 claude_client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
@@ -459,36 +476,110 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
     """
     Traduit une demande utilisateur en code Polars via Claude et l'exécute
     """
+    # Générer un ID unique pour cette requête
+    query_id = str(uuid.uuid4())
+    start_time = time()
+    timestamp = datetime.utcnow().isoformat()
+    
     user_query = request.get("query")
     filename = request.get("filename")
     
+    # Log initial de la requête
+    log_entry = {
+        "query_id": query_id,
+        "timestamp": timestamp,
+        "user_query": user_query,
+        "filename": filename,
+        "status": "started"
+    }
+    
     if not filename:
+        log_entry.update({
+            "status": "error",
+            "error_type": "missing_filename",
+            "error_message": "Fichier non spécifié",
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         raise HTTPException(status_code=400, detail="Fichier non spécifié")
     
     if not user_query:
+        log_entry.update({
+            "status": "error",
+            "error_type": "missing_query",
+            "error_message": "Requête non spécifiée",
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         raise HTTPException(status_code=400, detail="Requête non spécifiée")
     
     # 1. Obtenir le schéma du fichier pour le contexte
     schema_info = get_parquet_schema(filename)
+    log_entry["schema_info"] = {
+        "total_rows": schema_info.get("total_rows"),
+        "num_columns": len(schema_info.get("columns", []))
+    }
     
     # 2. Traduire avec Claude
+    translation_start = time()
+    polars_code = None
     try:
         polars_code = translate_to_polars_with_claude(
             user_query, 
             filename, 
             schema_info
         )
-    except HTTPException:
+        log_entry["translation"] = {
+            "success": True,
+            "duration_ms": round((time() - translation_start) * 1000, 2),
+            "polars_code": polars_code
+        }
+    except HTTPException as e:
+        log_entry.update({
+            "status": "error",
+            "error_type": "translation_http_error",
+            "error_message": str(e.detail),
+            "translation": {
+                "success": False,
+                "duration_ms": round((time() - translation_start) * 1000, 2)
+            },
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         raise
     except Exception as e:
+        log_entry.update({
+            "status": "error",
+            "error_type": "translation_error",
+            "error_message": str(e),
+            "translation": {
+                "success": False,
+                "duration_ms": round((time() - translation_start) * 1000, 2)
+            },
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         return {
             "error": "translation_error",
             "message": f"Erreur lors de la traduction : {str(e)}"
         }
     
     # 3. Valider que c'est du Polars valide
+    validation_start = time()
     validation_result = validate_polars_code(polars_code)
+    log_entry["validation"] = {
+        "valid": validation_result["valid"],
+        "duration_ms": round((time() - validation_start) * 1000, 2)
+    }
+    
     if not validation_result["valid"]:
+        log_entry.update({
+            "status": "error",
+            "error_type": "invalid_code",
+            "error_message": validation_result.get("error", "Code invalide"),
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         return {
             "error": "invalid_code",
             "message": f"Le code généré n'est pas valide : {validation_result['error']}",
@@ -497,7 +588,21 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
         }
     
     # 4. Vérifier le scope (sécurité)
-    if not is_valid_polars_scope(polars_code):
+    scope_check_start = time()
+    is_valid_scope = is_valid_polars_scope(polars_code)
+    log_entry["scope_check"] = {
+        "valid": is_valid_scope,
+        "duration_ms": round((time() - scope_check_start) * 1000, 2)
+    }
+    
+    if not is_valid_scope:
+        log_entry.update({
+            "status": "error",
+            "error_type": "out_of_scope",
+            "error_message": "Code hors scope Polars",
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         return {
             "error": "out_of_scope",
             "message": "Votre demande sort du scope de Polars. Veuillez préciser une action de manipulation de données (filtrage, tri, agrégation, jointure, etc.)",
@@ -505,8 +610,22 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
         }
     
     # 5. Exécuter de manière sécurisée
+    execution_start = time()
     try:
         result = execute_safe_polars(polars_code, filename)
+        log_entry.update({
+            "status": "success",
+            "execution": {
+                "success": True,
+                "duration_ms": round((time() - execution_start) * 1000, 2),
+                "result_rows": result["total_rows"],
+                "result_columns": result["columns"],
+                "limited": result.get("limited", False)
+            },
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
+        
         return {
             "success": True,
             "data": result["data"],
@@ -515,9 +634,31 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
             "limited": result.get("limited", False),
             "polars_code": polars_code
         }
-    except HTTPException:
+    except HTTPException as e:
+        log_entry.update({
+            "status": "error",
+            "error_type": "execution_http_error",
+            "error_message": str(e.detail),
+            "execution": {
+                "success": False,
+                "duration_ms": round((time() - execution_start) * 1000, 2)
+            },
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         raise
     except Exception as e:
+        log_entry.update({
+            "status": "error",
+            "error_type": "execution_error",
+            "error_message": str(e),
+            "execution": {
+                "success": False,
+                "duration_ms": round((time() - execution_start) * 1000, 2)
+            },
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
         return {
             "error": "execution_error",
             "message": str(e),

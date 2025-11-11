@@ -25,6 +25,7 @@ Thumbs.db
 # Logs
 *.log
 backend/backend.log
+backend/logs/
 
 # Build
 dist/
