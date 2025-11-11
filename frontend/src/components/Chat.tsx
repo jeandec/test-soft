@@ -71,12 +71,31 @@ function Chat({ currentFile }: ChatProps) {
       })
 
       if (response.data.error) {
-        let errorContent = `❌ ${response.data.message}`
-        if (response.data.suggestion) {
-          errorContent += `\n\n💡 ${response.data.suggestion}`
-        }
-        if (response.data.generated_code) {
-          errorContent += `\n\nCode généré :\n\`\`\`python\n${response.data.generated_code}\n\`\`\``
+        // Gérer les différents types d'erreurs
+        let errorContent = ''
+        const errorType = response.data.error
+        
+        if (errorType === 'query_refused') {
+          errorContent = `🚫 Requête refusée\n\n${response.data.message}`
+          if (response.data.suggestion) {
+            errorContent += `\n\n💡 ${response.data.suggestion}`
+          }
+        } else if (errorType === 'missing_columns') {
+          errorContent = `❌ Colonnes inexistantes\n\n${response.data.message}`
+          if (response.data.suggestion) {
+            errorContent += `\n\n💡 ${response.data.suggestion}`
+          }
+          if (response.data.generated_code) {
+            errorContent += `\n\nCode généré :\n\`\`\`python\n${response.data.generated_code}\n\`\`\``
+          }
+        } else {
+          errorContent = `❌ ${response.data.message}`
+          if (response.data.suggestion) {
+            errorContent += `\n\n💡 ${response.data.suggestion}`
+          }
+          if (response.data.generated_code) {
+            errorContent += `\n\nCode généré :\n\`\`\`python\n${response.data.generated_code}\n\`\`\``
+          }
         }
 
         const errorMessage: Message = {

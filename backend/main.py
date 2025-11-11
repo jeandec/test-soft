@@ -186,8 +186,22 @@ Le résultat final DOIT être un DataFrame Polars, JAMAIS un scalaire (int, floa
 - Tu n'as pas besoin d'importer polars (c'est déjà fait)
 - Tu ne peux pas écrire de fichiers ou faire d'imports système
 
+=== CAS À REFUSER ===
+Si la requête :
+- Ne concerne PAS la manipulation de données (ex: "quelle est la météo ?", "écris un poème", "calcule 2+2")
+- Demande des opérations impossibles (ex: "télécharge un fichier", "envoie un email", "crée un nouveau fichier")
+- Référence des colonnes qui n'existent pas dans le dataset (vérifie la liste des colonnes disponibles)
+- Demande des opérations non supportées par Polars (ex: modification de fichiers, requêtes réseau)
+
+Alors répondre UNIQUEMENT : "REFUS: [raison du refus]"
+
+Exemples de refus :
+- "REFUS: Cette requête ne concerne pas la manipulation de données"
+- "REFUS: La colonne 'colonne_inexistante' n'existe pas dans ce dataset"
+- "REFUS: Cette opération n'est pas supportée par Polars"
+
 === OPÉRATIONS POLARS AUTORISÉES ===
-filter, select, sort, group_by, agg, join, with_columns, head, tail, limit, distinct, drop_nulls, etc.
+filter, select, sort, group_by, agg, join, with_columns, head, tail, limit, distinct, unique, drop_nulls, etc.
 
 === RÈGLES CRITIQUES PAR TYPE D'OPÉRATION ===
 
@@ -204,8 +218,12 @@ filter, select, sort, group_by, agg, join, with_columns, head, tail, limit, dist
 
 2. FILTRER :
    ✅ df = df.filter(pl.col("colonne") == "valeur")
-   ✅ df = df.filter(pl.col("age") > 30)
-   ✅ df = df.filter((pl.col("age") > 30) & (pl.col("city") == "Paris"))
+   ✅ df = df.filter(pl.col("age").cast(pl.Int64) > 30)  # Convertir string → int avant comparaison
+   ✅ df = df.filter((pl.col("age").cast(pl.Int64) > 30) & (pl.col("city") == "Paris"))
+   
+   IMPORTANT : Les colonnes numériques sont stockées en STRING. Toujours convertir avant comparaisons numériques :
+   - pl.col("age").cast(pl.Int64) pour les entiers
+   - pl.col("chiffre_affaire").cast(pl.Float64) pour les décimaux
 
 3. TRIER :
    ✅ df = df.sort("colonne")
@@ -217,10 +235,16 @@ filter, select, sort, group_by, agg, join, with_columns, head, tail, limit, dist
    ✅ df = df.select(pl.col("col1"), pl.col("col2"))
 
 5. AGRÉGATIONS (sum, mean, max, min, etc.) :
-   ✅ df = df.agg(pl.sum("colonne").alias("total"))
-   ✅ df = df.agg([pl.sum("col").alias("total"), pl.mean("col").alias("moyenne")])
+   ⚠️ IMPORTANT : Pour les agrégations SIMPLES (sans group_by), utiliser df.select(pl.agg(...)) et NON df.agg(...)
+   ❌ INTERDIT : df.agg(pl.sum("colonne")) → 'DataFrame' object has no attribute 'agg'
+   ✅ CORRECT : df = df.select(pl.sum("colonne").cast(pl.Float64).alias("total"))  # Convertir string → float avant
+   ✅ CORRECT : df = df.select([pl.sum("col").cast(pl.Float64).alias("total"), pl.mean("col").cast(pl.Float64).alias("moyenne")])
+   
+   Pour les agrégations avec group_by :
    ✅ df = df.group_by("categorie").agg(pl.count().alias("count"))
-   ✅ df = df.group_by("categorie").agg(pl.sum("montant").alias("total"))
+   ✅ df = df.group_by("categorie").agg(pl.sum("montant").cast(pl.Float64).alias("total"))  # Convertir avant agrégation
+   
+   IMPORTANT : Les colonnes numériques sont en STRING. Toujours convertir avec .cast(pl.Int64) ou .cast(pl.Float64) avant opérations numériques.
 
 6. PREMIÈRES/DERNIÈRES LIGNES :
    ✅ df = df.head(10)
@@ -255,21 +279,42 @@ Requête : "groupe par ville et compte"
 Code : df = df.group_by("city").agg(pl.count().alias("count"))
 
 Requête : "moyenne du chiffre d'affaire"
-Code : df = df.agg(pl.mean("chiffre_affaire").alias("moyenne"))
+Code : df = df.select(pl.mean("chiffre_affaire").cast(pl.Float64).alias("moyenne"))
+
+Requête : "somme du chiffre d'affaire"
+Code : df = df.select(pl.sum("chiffre_affaire").cast(pl.Float64).alias("total"))
+
+Requête : "chiffre d'affaire minimum"
+Code : df = df.select(pl.min("chiffre_affaire").cast(pl.Float64).alias("minimum"))
+
+Requête : "filtre les personnes de plus de 30 ans"
+Code : df = df.filter(pl.col("age").cast(pl.Int64) > 30)
+
+Requête : "doublons"
+Code : df = df.unique()  # ou df.distinct()
 
 Requête : "filtre Paris et trie par age"
 Code : df = df.filter(pl.col("city") == "Paris").sort("age")
 
 === CHECKLIST AVANT DE RÉPONDRE ===
-1. Le code termine-t-il par "df = ..." ? → OUI obligatoire
-2. Le résultat sera-t-il un DataFrame ? → OUI obligatoire
-3. Pour compter, j'utilise pl.len() dans select() ou pl.count() dans agg() ? → Vérifier
-4. Le code est-il exécutable tel quel ? → Vérifier
+1. La requête est-elle hors scope ? → Si OUI, répondre "REFUS: [raison]"
+2. Les colonnes référencées existent-elles ? → Vérifier la liste des colonnes disponibles
+3. Le code termine-t-il par "df = ..." ? → OUI obligatoire
+4. Le résultat sera-t-il un DataFrame ? → OUI obligatoire
+5. Pour compter, j'utilise pl.len() dans select() ou pl.count() dans agg() ? → Vérifier
+6. Pour agrégations simples, j'utilise df.select(pl.agg(...)) et NON df.agg(...) ? → Vérifier
+7. Les colonnes numériques sont converties avec .cast() avant opérations ? → Vérifier
+8. Le code est-il exécutable tel quel ? → Vérifier
 
 === FORMAT DE RÉPONSE ===
-Retourne UNIQUEMENT le code Python, sans markdown, sans explications, sans commentaires.
-Exemple de réponse attendue :
+- Si la requête est hors scope : répondre UNIQUEMENT "REFUS: [raison]"
+- Sinon : retourner UNIQUEMENT le code Python, sans markdown, sans explications, sans commentaires.
+
+Exemple de réponse attendue (requête valide) :
 df = df.filter(pl.col("first_name") == "Marie").select(pl.len().alias("count"))
+
+Exemple de réponse attendue (requête hors scope) :
+REFUS: Cette requête ne concerne pas la manipulation de données
 """
 
     user_prompt = f"""Fichier Parquet : {filename}
@@ -321,11 +366,20 @@ Génère le code Polars pour répondre à cette demande."""
                 detail=f"Aucun modèle Claude disponible. Dernière erreur : {str(last_error)}"
             )
         
-        # Extraire le code (enlever les markdown si présent)
-        code = message.content[0].text.strip()
+        # Extraire la réponse
+        response_text = message.content[0].text.strip()
+        
+        # Vérifier si c'est un refus
+        if response_text.upper().startswith("REFUS:"):
+            # C'est un refus, lever une exception spéciale
+            reason = response_text.replace("REFUS:", "").replace("refus:", "").strip()
+            raise HTTPException(
+                status_code=400,
+                detail=f"Requête refusée : {reason}"
+            )
         
         # Nettoyer le code (enlever ```python et ```)
-        code = re.sub(r'```python\n?', '', code)
+        code = re.sub(r'```python\n?', '', response_text)
         code = re.sub(r'```\n?', '', code)
         code = code.strip()
         
@@ -375,6 +429,50 @@ def validate_polars_code(code: str) -> Dict[str, Any]:
             "valid": False,
             "error": f"Erreur de syntaxe Python : {str(e)}"
         }
+
+
+def validate_columns_in_code(code: str, available_columns: List[str]) -> Dict[str, Any]:
+    """
+    Vérifie que les colonnes référencées dans le code existent dans le dataset
+    """
+    # Extraire les colonnes du code
+    # Patterns : pl.col("nom_colonne"), sort("nom_colonne"), group_by("nom_colonne"), etc.
+    column_patterns = [
+        r'pl\.col\(["\']([^"\']+)["\']\)',  # pl.col("colonne")
+        r'\.sort\(["\']([^"\']+)["\']',     # .sort("colonne")
+        r'group_by\(["\']([^"\']+)["\']',   # group_by("colonne")
+        r'select\(\[["\']([^"\']+)["\']',   # select(["colonne"])
+        r'pl\.(sum|mean|min|max|count)\(["\']([^"\']+)["\']',  # pl.sum("colonne")
+    ]
+    
+    referenced_columns = set()
+    
+    for pattern in column_patterns:
+        matches = re.findall(pattern, code, re.IGNORECASE)
+        for match in matches:
+            if isinstance(match, tuple):
+                # Pour les patterns avec groupes multiples, prendre le dernier groupe non vide
+                col = [m for m in match if m][-1] if match else None
+            else:
+                col = match
+            if col:
+                referenced_columns.add(col)
+    
+    # Vérifier que toutes les colonnes référencées existent
+    missing_columns = [col for col in referenced_columns if col not in available_columns]
+    
+    if missing_columns:
+        return {
+            "valid": False,
+            "error": f"Colonnes inexistantes dans le dataset : {', '.join(missing_columns)}",
+            "missing_columns": missing_columns,
+            "referenced_columns": list(referenced_columns)
+        }
+    
+    return {
+        "valid": True,
+        "referenced_columns": list(referenced_columns)
+    }
 
 
 def is_valid_polars_scope(code: str) -> bool:
@@ -535,6 +633,26 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
             "polars_code": polars_code
         }
     except HTTPException as e:
+        # Vérifier si c'est un refus préventif
+        if "refusée" in str(e.detail).lower() or "refus" in str(e.detail).lower():
+            log_entry.update({
+                "status": "refused",
+                "error_type": "query_refused",
+                "error_message": str(e.detail),
+                "translation": {
+                    "success": False,
+                    "refused": True,
+                    "duration_ms": round((time() - translation_start) * 1000, 2)
+                },
+                "duration_ms": round((time() - start_time) * 1000, 2)
+            })
+            queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
+            return {
+                "error": "query_refused",
+                "message": str(e.detail),
+                "suggestion": "Veuillez reformuler votre demande pour qu'elle concerne la manipulation de données du fichier Parquet."
+            }
+        
         log_entry.update({
             "status": "error",
             "error_type": "translation_http_error",
@@ -584,6 +702,32 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
             "error": "invalid_code",
             "message": f"Le code généré n'est pas valide : {validation_result['error']}",
             "suggestion": "Pouvez-vous reformuler votre demande ?",
+            "generated_code": polars_code
+        }
+    
+    # 3.5. Valider que les colonnes référencées existent
+    columns_validation_start = time()
+    available_columns = [col["name"] for col in schema_info["columns"]]
+    columns_validation = validate_columns_in_code(polars_code, available_columns)
+    log_entry["columns_validation"] = {
+        "valid": columns_validation["valid"],
+        "duration_ms": round((time() - columns_validation_start) * 1000, 2)
+    }
+    
+    if not columns_validation["valid"]:
+        log_entry.update({
+            "status": "error",
+            "error_type": "missing_columns",
+            "error_message": columns_validation.get("error", "Colonnes inexistantes"),
+            "missing_columns": columns_validation.get("missing_columns", []),
+            "duration_ms": round((time() - start_time) * 1000, 2)
+        })
+        queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
+        return {
+            "error": "missing_columns",
+            "message": columns_validation["error"],
+            "suggestion": f"Colonnes disponibles : {', '.join(available_columns[:20])}{'...' if len(available_columns) > 20 else ''}",
+            "missing_columns": columns_validation.get("missing_columns", []),
             "generated_code": polars_code
         }
     
