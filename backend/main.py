@@ -235,19 +235,20 @@ filter, select, sort, group_by, agg, join, with_columns, head, tail, limit, dist
    ✅ df = df.select(pl.col("col1"), pl.col("col2"))
 
 5. AGRÉGATIONS (sum, mean, max, min, etc.) :
-   ⚠️ IMPORTANT : Pour les agrégations SIMPLES (sans group_by), utiliser df.select(pl.agg(...)) et NON df.agg(...)
+   ⚠️ IMPORTANT : Pour les agrégations SIMPLES (sans group_by), utiliser df.select() avec pl.col().agg() et NON df.agg(...)
    ❌ INTERDIT : df.agg(pl.sum("colonne")) → 'DataFrame' object has no attribute 'agg'
-   ❌ MAUVAIS : pl.sum("colonne").cast(pl.Float64) → l'ordre est incorrect
-   ✅ CORRECT : df = df.select(pl.sum(pl.col("colonne").cast(pl.Float64)).alias("total"))  # Cast AVANT sum
-   ✅ CORRECT : df = df.select([pl.sum(pl.col("col").cast(pl.Float64)).alias("total"), pl.mean(pl.col("col").cast(pl.Float64)).alias("moyenne")])
+   ❌ MAUVAIS : pl.sum("colonne") → pl.sum() attend une string, pas une Expr
+   ❌ MAUVAIS : pl.sum(pl.col("colonne").cast(...)) → pl.sum() n'accepte pas une Expr
+   ✅ CORRECT : df = df.select(pl.col("colonne").cast(pl.Float64).sum().alias("total"))  # Utiliser .sum() sur l'Expr
+   ✅ CORRECT : df = df.select([pl.col("col").cast(pl.Float64).sum().alias("total"), pl.col("col").cast(pl.Float64).mean().alias("moyenne")])
    
    Pour les agrégations avec group_by :
    ✅ df = df.group_by("categorie").agg(pl.count().alias("count"))
-   ✅ df = df.group_by("categorie").agg(pl.sum(pl.col("montant").cast(pl.Float64)).alias("total"))  # Cast AVANT sum
+   ✅ df = df.group_by("categorie").agg(pl.col("montant").cast(pl.Float64).sum().alias("total"))  # Utiliser .sum() sur l'Expr
    
-   IMPORTANT : Les colonnes numériques sont en STRING. Toujours convertir AVANT l'agrégation :
-   - pl.sum(pl.col("colonne").cast(pl.Float64)) → CORRECT (cast avant sum)
-   - pl.sum("colonne").cast(pl.Float64) → INCORRECT (cast après sum)
+   IMPORTANT : Les colonnes numériques sont en STRING. Syntaxe correcte :
+   - pl.col("colonne").cast(pl.Float64).sum() → CORRECT (cast puis .sum() sur l'Expr)
+   - pl.sum(pl.col("colonne").cast(...)) → INCORRECT (pl.sum() n'accepte pas une Expr)
 
 6. PREMIÈRES/DERNIÈRES LIGNES :
    ✅ df = df.head(10)
@@ -282,13 +283,16 @@ Requête : "groupe par ville et compte"
 Code : df = df.group_by("city").agg(pl.count().alias("count"))
 
 Requête : "moyenne du chiffre d'affaire"
-Code : df = df.select(pl.mean(pl.col("chiffre_affaire").cast(pl.Float64)).alias("moyenne"))
+Code : df = df.select(pl.col("chiffre_affaire").cast(pl.Float64).mean().alias("moyenne"))
 
 Requête : "somme du chiffre d'affaire"
-Code : df = df.select(pl.sum(pl.col("chiffre_affaire").cast(pl.Float64)).alias("total"))
+Code : df = df.select(pl.col("chiffre_affaire").cast(pl.Float64).sum().alias("total"))
 
 Requête : "chiffre d'affaire minimum"
-Code : df = df.select(pl.min(pl.col("chiffre_affaire").cast(pl.Float64)).alias("minimum"))
+Code : df = df.select(pl.col("chiffre_affaire").cast(pl.Float64).min().alias("minimum"))
+
+Requête : "chiffre d'affaire maximum"
+Code : df = df.select(pl.col("chiffre_affaire").cast(pl.Float64).max().alias("maximum"))
 
 Requête : "filtre les personnes de plus de 30 ans"
 Code : df = df.filter(pl.col("age").cast(pl.Int64) > 30)
