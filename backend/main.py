@@ -167,6 +167,17 @@ RÈGLES IMPORTANTES :
 4. Retourne le code Python brut, sans markdown, sans explications
 5. Le code doit être exécutable directement
 6. Ne génère QUE des opérations de lecture/transformation de données (pas d'écriture, pas d'imports système)
+7. **CRITIQUE** : Le code DOIT toujours terminer par une assignation `df = ...` pour que le résultat soit un DataFrame
+8. **POUR LES OPÉRATIONS QUI RETOURNENT UN SCALAIRE** (count, sum, mean, etc.), utilise select() ou agg() pour créer un DataFrame :
+   - ❌ MAUVAIS : `df.filter(...).count()` → retourne un scalaire
+   - ✅ BON : `df = df.filter(...).select(pl.len().alias("count"))` → retourne un DataFrame
+   - ✅ BON : `df = df.agg(pl.count().alias("count"))` → retourne un DataFrame
+   - ✅ BON : `df = df.agg(pl.sum("col").alias("total"), pl.mean("col").alias("moyenne"))` → retourne un DataFrame
+9. Exemples de bonnes pratiques :
+   - Compter : `df = df.select(pl.len().alias("count"))`
+   - Agrégations : `df = df.agg([pl.sum("col").alias("total"), pl.mean("col").alias("moyenne")])`
+   - Premières lignes : `df = df.head(n)`
+   - Filtrage : `df = df.filter(...)`
 
 FORMAT DE RÉPONSE :
 Retourne uniquement le code Python, rien d'autre."""
@@ -259,6 +270,14 @@ def validate_polars_code(code: str) -> Dict[str, Any]:
                 "error": "Le code ne contient pas d'opérations Polars"
             }
         
+        # Vérifier que le code réassigne df (pour éviter les scalaires)
+        code_no_spaces = code.replace(" ", "").replace("\n", "")
+        if "df=" not in code_no_spaces and "df=" not in code:
+            return {
+                "valid": False,
+                "error": "Le code doit terminer par une assignation 'df = ...' pour retourner un DataFrame. Les opérations qui retournent un scalaire (comme .count()) doivent utiliser .select() ou .agg() pour créer un DataFrame."
+            }
+        
         return {"valid": True}
         
     except SyntaxError as e:
@@ -333,8 +352,13 @@ def execute_safe_polars(code: str, filename: str) -> Dict[str, Any]:
         # Récupérer le résultat (doit être un DataFrame)
         result_df = safe_locals.get('df')
         
+        # Si le résultat n'est pas un DataFrame, essayer de le convertir
         if not isinstance(result_df, pl.DataFrame):
-            raise ValueError("Le résultat doit être un DataFrame Polars")
+            # Si c'est un scalaire (int, float, str, bool), le convertir en DataFrame
+            if isinstance(result_df, (int, float, str, bool)):
+                result_df = pl.DataFrame({"result": [result_df]})
+            else:
+                raise ValueError(f"Le résultat doit être un DataFrame Polars, mais c'est un {type(result_df).__name__}. Assurez-vous que le code termine par 'df = ...' et retourne un DataFrame.")
         
         # Limiter le nombre de lignes retournées (pour éviter de surcharger)
         max_rows = 1000
