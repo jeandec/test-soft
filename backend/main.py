@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pathlib import Path
 import polars as pl
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional, Tuple
 import json
 import os
 import re
@@ -20,6 +20,7 @@ from datetime import datetime
 from time import time
 from anthropic import Anthropic
 from dotenv import load_dotenv
+from dataclasses import dataclass
 
 # Charger les variables d'environnement
 load_dotenv()
@@ -130,7 +131,224 @@ def get_parquet_data(
         raise HTTPException(status_code=500, detail=f"Erreur lors de la lecture: {str(e)}")
 
 
-@app.get("/api/schema/{filename}")
+@dataclass
+class Task:
+    """Structure pour représenter une tâche de transformation"""
+    id: int
+    type: str  # "filter", "select", "extract", "format", "map", "copy", "aggregate", "count"
+    target: Optional[str] = None  # Colonne cible ou opération
+    source: Optional[str] = None  # Colonne source
+    operation: Optional[str] = None  # Détails de l'opération
+    dependencies: List[str] = None  # Colonnes nécessaires
+    transformation: Dict[str, Any] = None  # Paramètres spécifiques (regex, format, mapping)
+    
+    def __post_init__(self):
+        if self.dependencies is None:
+            self.dependencies = []
+        if self.transformation is None:
+            self.transformation = {}
+
+
+def parse_query_tasks(user_query: str) -> List[Task]:
+    """
+    Parse une requête utilisateur pour identifier les tâches à exécuter.
+    Retourne toujours une liste de tâches, même si une seule.
+    """
+    tasks = []
+    query_lower = user_query.lower()
+    
+    # Détecter les patterns de tâches multiples (colonnes)
+    column_pattern = r"colonne\s+([A-Z])\s*[:]"
+    column_matches = list(re.finditer(column_pattern, user_query, re.IGNORECASE))
+    
+    if column_matches:
+        # Requête multi-colonnes : découper par colonne
+        for i, match in enumerate(column_matches):
+            col_letter = match.group(1)
+            start_pos = match.end()
+            end_pos = column_matches[i + 1].start() if i + 1 < len(column_matches) else len(user_query)
+            col_instruction = user_query[start_pos:end_pos].strip()
+            
+            task = _parse_column_task(col_letter, col_instruction, i + 1)
+            if task:
+                tasks.append(task)
+    else:
+        # Requête simple : analyser le type d'opération
+        task = _parse_simple_task(user_query, 1)
+        if task:
+            tasks.append(task)
+    
+    # Si aucune tâche détectée, créer une tâche générique
+    if not tasks:
+        tasks.append(Task(id=1, type="unknown", operation=user_query))
+    
+    return tasks
+
+
+def _parse_column_task(col_letter: str, instruction: str, task_id: int) -> Optional[Task]:
+    """Parse une instruction pour une colonne spécifique"""
+    instruction_lower = instruction.lower()
+    
+    # Détecter le type d'opération
+    if "importer" in instruction_lower or "copier" in instruction_lower:
+        # Extraire la colonne source
+        source_match = re.search(r"(?:depuis|de|colonne)\s+([A-Z]{1,2}|[\w_]+)", instruction, re.IGNORECASE)
+        source_col = source_match.group(1) if source_match else None
+        return Task(
+            id=task_id,
+            type="copy",
+            target=f"Colonne_{col_letter}",
+            source=source_col,
+            operation=instruction
+        )
+    
+    elif "extraire" in instruction_lower:
+        # Extraction (regex)
+        source_match = re.search(r"(?:de|depuis|colonne)\s+([A-Z]{1,2}|[\w_]+)", instruction, re.IGNORECASE)
+        source_col = source_match.group(1) if source_match else None
+        # Détecter le pattern d'extraction
+        extract_pattern = None
+        if "code postal" in instruction_lower or "5 chiffres" in instruction_lower:
+            extract_pattern = r"(\d{5})"
+        elif "ville" in instruction_lower:
+            extract_pattern = r"(\d{5})\s+(.+?)(?:\s|$)"
+        
+        return Task(
+            id=task_id,
+            type="extract",
+            target=f"Colonne_{col_letter}",
+            source=source_col,
+            operation=instruction,
+            transformation={"pattern": extract_pattern}
+        )
+    
+    elif "formater" in instruction_lower or "format" in instruction_lower:
+        # Formatage
+        source_match = re.search(r"(?:la|le|colonne)\s+([A-Z]{1,2}|[\w_]+)", instruction, re.IGNORECASE)
+        source_col = source_match.group(1) if source_match else None
+        # Détecter le format
+        format_type = None
+        if "+33" in instruction or "téléphone" in instruction_lower or "phone" in instruction_lower:
+            format_type = "phone_fr"
+        
+        return Task(
+            id=task_id,
+            type="format",
+            target=f"Colonne_{col_letter}",
+            source=source_col,
+            operation=instruction,
+            transformation={"format_type": format_type}
+        )
+    
+    elif "affecter" in instruction_lower or "en fonction" in instruction_lower:
+        # Mapping conditionnel
+        source_match = re.search(r"(?:du|de|colonne)\s+([A-Z]{1,2}|[\w_]+)", instruction, re.IGNORECASE)
+        source_col = source_match.group(1) if source_match else None
+        return Task(
+            id=task_id,
+            type="map",
+            target=f"Colonne_{col_letter}",
+            source=source_col,
+            operation=instruction,
+            transformation={"mapping": "table"}  # Sera enrichi plus tard
+        )
+    
+    return None
+
+
+def _parse_simple_task(query: str, task_id: int) -> Optional[Task]:
+    """Parse une requête simple en une tâche"""
+    query_lower = query.lower()
+    
+    # Compter
+    if "combien" in query_lower or "nombre" in query_lower or "count" in query_lower:
+        # Extraire le filtre si présent
+        filter_col = None
+        filter_val = None
+        if "de" in query_lower:
+            parts = query_lower.split("de", 1)
+            if len(parts) > 1:
+                filter_val = parts[1].strip()
+        
+        return Task(
+            id=task_id,
+            type="count",
+            operation=query,
+            transformation={"filter": filter_val}
+        )
+    
+    # Filtrer
+    elif "filtre" in query_lower or "filter" in query_lower or "sélectionne" in query_lower or "sélectionner" in query_lower:
+        return Task(
+            id=task_id,
+            type="filter",
+            operation=query
+        )
+    
+    # Agrégation
+    elif any(word in query_lower for word in ["somme", "moyenne", "min", "max", "sum", "mean"]):
+        return Task(
+            id=task_id,
+            type="aggregate",
+            operation=query
+        )
+    
+    # Grouper
+    elif "groupe" in query_lower or "group" in query_lower:
+        return Task(
+            id=task_id,
+            type="group_by",
+            operation=query
+        )
+    
+    # Sélectionner
+    elif "affiche" in query_lower or "montre" in query_lower or "select" in query_lower:
+        return Task(
+            id=task_id,
+            type="select",
+            operation=query
+        )
+    
+    return None
+
+
+def validate_task_dependencies(tasks: List[Task], available_columns: List[str]) -> Tuple[bool, Optional[str]]:
+    """
+    Valide que toutes les dépendances des tâches sont satisfaites.
+    Retourne (is_valid, error_message)
+    """
+    created_columns = set(available_columns)
+    
+    for task in tasks:
+        # Vérifier les colonnes sources
+        if task.source:
+            # Normaliser le nom de colonne (peut être "AX", "gmaps_businessName", etc.)
+            source_cols = _extract_column_names(task.source)
+            for col in source_cols:
+                if col not in created_columns and col not in available_columns:
+                    return False, f"Colonne source '{col}' n'existe pas pour la tâche {task.id}"
+        
+        # Ajouter la colonne cible aux colonnes créées
+        if task.target:
+            created_columns.add(task.target)
+    
+    return True, None
+
+
+def _extract_column_names(text: str) -> List[str]:
+    """Extrait les noms de colonnes d'un texte"""
+    # Patterns : "AX", "gmaps_businessName", "colonne AX", etc.
+    patterns = [
+        r"\b([A-Z]{1,2})\b",  # Lettres majuscules (AX, BF)
+        r"\b([a-z_]+)\b",  # Noms de colonnes (gmaps_businessName)
+    ]
+    columns = set()
+    for pattern in patterns:
+        matches = re.findall(pattern, text)
+        columns.update(matches)
+    return list(columns)
+
+
 def get_parquet_schema(filename: str) -> Dict[str, Any]:
     """Récupère le schéma d'un fichier Parquet"""
     parquet_path = PARQUET_DIR / filename
@@ -157,6 +375,46 @@ def get_parquet_schema(filename: str) -> Dict[str, Any]:
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erreur lors de la lecture: {str(e)}")
+
+
+def generate_code_for_task(task: Task, schema_info: Dict[str, Any]) -> str:
+    """
+    Génère le code Polars pour une tâche spécifique.
+    Pour les tâches complexes, utilise Claude. Pour les simples, génère directement.
+    """
+    if task.type == "copy":
+        # Copie simple
+        return f'df = df.with_columns(pl.col("{task.source}").alias("{task.target}"))'
+    
+    elif task.type == "extract":
+        # Extraction regex
+        pattern = task.transformation.get("pattern", r"(.+)")
+        return f'df = df.with_columns(pl.col("{task.source}").str.extract(r"{pattern}").alias("{task.target}"))'
+    
+    elif task.type == "format":
+        # Formatage
+        format_type = task.transformation.get("format_type")
+        if format_type == "phone_fr":
+            return f'df = df.with_columns(pl.col("{task.source}").str.replace_all(r"^0", "+33 ").str.replace_all(r"(\\d{{2}})", r"\\1 ").alias("{task.target}"))'
+        return f'df = df.with_columns(pl.col("{task.source}").alias("{task.target}"))'
+    
+    elif task.type == "map":
+        # Mapping - nécessite Claude pour les cas complexes
+        return None  # Sera géré par Claude
+    
+    elif task.type == "filter":
+        # Filtrage - nécessite Claude pour parser la condition
+        return None  # Sera géré par Claude
+    
+    elif task.type == "count":
+        # Comptage
+        if task.transformation.get("filter"):
+            # Nécessite Claude pour le filtre
+            return None
+        return 'df = df.select(pl.len().alias("count"))'
+    
+    # Pour les autres types, utiliser Claude
+    return None
 
 
 def translate_to_polars_with_claude(
@@ -430,6 +688,84 @@ def is_valid_polars_scope(code: str) -> bool:
     return True
 
 
+def execute_tasks_sequentially(tasks: List[Task], filename: str, schema_info: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Exécute une liste de tâches séquentiellement en chaînant les résultats.
+    """
+    # Charger le DataFrame initial
+    parquet_path = PARQUET_DIR / filename
+    if not parquet_path.exists():
+        raise HTTPException(status_code=404, detail="Fichier non trouvé")
+    
+    df = pl.read_parquet(parquet_path)
+    task_results = []
+    
+    for task in tasks:
+        task_start = time()
+        
+        # Générer le code pour cette tâche
+        code = generate_code_for_task(task, schema_info)
+        
+        # Si génération directe impossible, utiliser Claude
+        if code is None:
+            # Utiliser Claude pour cette tâche spécifique
+            try:
+                code = translate_to_polars_with_claude(
+                    user_query=task.operation or f"Tâche {task.type}",
+                    filename=filename,
+                    schema_info=schema_info
+                )
+            except Exception as e:
+                raise HTTPException(
+                    status_code=500,
+                    detail=f"Erreur lors de la génération du code pour la tâche {task.id} ({task.type}): {str(e)}"
+                )
+        
+        # Exécuter le code sur le DataFrame actuel
+        try:
+            # Créer un contexte d'exécution avec le DataFrame actuel
+            local_vars = {"df": df, "pl": pl}
+            exec(code, {"pl": pl}, local_vars)
+            df = local_vars["df"]
+            
+            task_results.append({
+                "task_id": task.id,
+                "type": task.type,
+                "code": code,
+                "success": True,
+                "duration_ms": round((time() - task_start) * 1000, 2),
+                "result_rows": len(df)
+            })
+        except Exception as e:
+            task_results.append({
+                "task_id": task.id,
+                "type": task.type,
+                "code": code,
+                "success": False,
+                "error": str(e),
+                "duration_ms": round((time() - task_start) * 1000, 2)
+            })
+            raise HTTPException(
+                status_code=500,
+                detail=f"Erreur lors de l'exécution de la tâche {task.id} ({task.type}): {str(e)}"
+            )
+    
+    # Convertir le DataFrame final en format de réponse
+    max_rows = 1000
+    total_rows = len(df)
+    limited = total_rows > max_rows
+    if limited:
+        df = df.head(max_rows)
+    
+    return {
+        "data": df.to_dicts(),
+        "columns": df.columns,
+        "total_rows": total_rows,
+        "limited": limited,
+        "tasks_executed": task_results
+    }
+
+
 def execute_safe_polars(code: str, filename: str) -> Dict[str, Any]:
     """
     Exécute le code Polars de manière sécurisée
@@ -545,6 +881,65 @@ async def execute_polars_query(request: Dict[str, Any]) -> Dict[str, Any]:
         "num_columns": len(schema_info.get("columns", []))
     }
     
+    # 1.5. Parser la requête en tâches
+    tasks = parse_query_tasks(user_query)
+    log_entry["tasks"] = {
+        "count": len(tasks),
+        "types": [task.type for task in tasks]
+    }
+    
+    # Si plusieurs tâches, utiliser le traitement séquentiel
+    if len(tasks) > 1:
+        # Valider les dépendances
+        available_columns = [col["name"] for col in schema_info["columns"]]
+        is_valid, error_msg = validate_task_dependencies(tasks, available_columns)
+        
+        if not is_valid:
+            log_entry.update({
+                "status": "error",
+                "error_type": "dependency_error",
+                "error_message": error_msg,
+                "duration_ms": round((time() - start_time) * 1000, 2)
+            })
+            queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
+            return {
+                "error": "dependency_error",
+                "message": error_msg,
+                "suggestion": "Vérifiez que toutes les colonnes sources existent dans le dataset."
+            }
+        
+        # Exécuter les tâches séquentiellement
+        try:
+            result = execute_tasks_sequentially(tasks, filename, schema_info)
+            log_entry.update({
+                "status": "success",
+                "result_rows": result["total_rows"],
+                "result_columns": result["columns"],
+                "tasks_executed": result.get("tasks_executed", []),
+                "duration_ms": round((time() - start_time) * 1000, 2)
+            })
+            queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
+            return {
+                "success": True,
+                "data": result["data"],
+                "columns": result["columns"],
+                "total_rows": result["total_rows"],
+                "limited": result["limited"],
+                "tasks_executed": result.get("tasks_executed", [])
+            }
+        except HTTPException:
+            raise
+        except Exception as e:
+            log_entry.update({
+                "status": "error",
+                "error_type": "execution_error",
+                "error_message": str(e),
+                "duration_ms": round((time() - start_time) * 1000, 2)
+            })
+            queries_logger.info(json.dumps(log_entry, ensure_ascii=False))
+            raise HTTPException(status_code=500, detail=f"Erreur lors de l'exécution : {str(e)}")
+    
+    # Si une seule tâche, traitement normal (comme avant)
     # 2. Traduire avec Claude
     translation_start = time()
     polars_code = None

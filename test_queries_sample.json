@@ -1,0 +1,106 @@
+{
+  "total": 20,
+  "description": "Échantillon de 20 requêtes",
+  "queries": [
+    {
+      "id": 1,
+      "query": "trie par chiffre d'affaire décroissant",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 2,
+      "query": "trie par date de création",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 3,
+      "query": "lignes vides",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 4,
+      "query": "combien de personnes à Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 5,
+      "query": "compte les Paul",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 6,
+      "query": "les 5 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 7,
+      "query": "filtre les personnes de plus de 30 ans, trie par age et affiche les 10 premières",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 8,
+      "query": "chiffre d'affaire minimum",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 9,
+      "query": "les 50 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 10,
+      "query": "affiche les lignes où code postal est vide",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 11,
+      "query": "nombre de lignes dans Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 12,
+      "query": "affiche les entreprises avec CA supérieur à 50000",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 13,
+      "query": "montre les entreprises de Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 14,
+      "query": "combien de lignes avec first_name égal à Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 15,
+      "query": "filtre les lignes où first_name est Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 16,
+      "query": "donne les personnes entre 30 et 50 ans",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 17,
+      "query": "montre les colonnes entreprise et secteur",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 18,
+      "query": "plus âgé",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 19,
+      "query": "somme du chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 20,
+      "query": "groupe par secteur et somme le chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    }
+  ]
+}
