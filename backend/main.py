@@ -437,26 +437,35 @@ def validate_columns_in_code(code: str, available_columns: List[str]) -> Dict[st
     """
     # Extraire les colonnes du code
     # Patterns : pl.col("nom_colonne"), sort("nom_colonne"), group_by("nom_colonne"), etc.
-    column_patterns = [
-        r'pl\.col\(["\']([^"\']+)["\']\)',  # pl.col("colonne")
-        r'\.sort\(["\']([^"\']+)["\']',     # .sort("colonne")
-        r'group_by\(["\']([^"\']+)["\']',   # group_by("colonne")
-        r'select\(\[["\']([^"\']+)["\']',   # select(["colonne"])
-        r'pl\.(sum|mean|min|max|count)\(["\']([^"\']+)["\']',  # pl.sum("colonne")
-    ]
-    
     referenced_columns = set()
     
-    for pattern in column_patterns:
-        matches = re.findall(pattern, code, re.IGNORECASE)
-        for match in matches:
-            if isinstance(match, tuple):
-                # Pour les patterns avec groupes multiples, prendre le dernier groupe non vide
-                col = [m for m in match if m][-1] if match else None
-            else:
-                col = match
-            if col:
-                referenced_columns.add(col)
+    # Pattern 1: pl.col("colonne")
+    matches = re.findall(r'pl\.col\(["\']([^"\']+)["\']\)', code, re.IGNORECASE)
+    referenced_columns.update(matches)
+    
+    # Pattern 2: .sort("colonne") ou sort("colonne")
+    matches = re.findall(r'\.?sort\(["\']([^"\']+)["\']', code, re.IGNORECASE)
+    referenced_columns.update(matches)
+    
+    # Pattern 3: group_by("colonne")
+    matches = re.findall(r'group_by\(["\']([^"\']+)["\']', code, re.IGNORECASE)
+    referenced_columns.update(matches)
+    
+    # Pattern 4: select(["colonne"]) - extraire toutes les colonnes dans la liste
+    list_matches = re.findall(r'select\(\[([^\]]+)\]', code, re.IGNORECASE)
+    for match in list_matches:
+        # Extraire les colonnes individuelles de la liste
+        cols = re.findall(r'["\']([^"\']+)["\']', match)
+        referenced_columns.update(cols)
+    
+    # Pattern 5: pl.sum("colonne"), pl.mean("colonne"), etc.
+    matches = re.findall(r'pl\.(?:sum|mean|min|max|count)\(["\']([^"\']+)["\']', code, re.IGNORECASE)
+    referenced_columns.update(matches)
+    
+    # Pattern 6: .cast() peut contenir des références de colonnes, mais on les ignore car c'est une conversion
+    
+    # Filtrer les valeurs vides et les mots-clés Python
+    referenced_columns = {col for col in referenced_columns if col and col not in ['descending', 'True', 'False']}
     
     # Vérifier que toutes les colonnes référencées existent
     missing_columns = [col for col in referenced_columns if col not in available_columns]
