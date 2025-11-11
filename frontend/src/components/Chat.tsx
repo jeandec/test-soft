@@ -88,8 +88,24 @@ function Chat({ currentFile }: ChatProps) {
         }
         setMessages((prev) => [...prev, errorMessage])
       } else if (response.data.success) {
-        const limitedText = response.data.limited ? ' (limité à 1000 lignes)' : ''
-        let resultContent = `✅ Résultat : ${response.data.total_rows} ligne(s)${limitedText}\n\n`
+        // Détecter si c'est un résultat de comptage (1 ligne, 1 colonne "count")
+        const isCountResult = response.data.total_rows === 1 && 
+                              response.data.columns.length === 1 && 
+                              response.data.columns[0] === 'count' &&
+                              response.data.data.length > 0 &&
+                              response.data.data[0].hasOwnProperty('count')
+        
+        let resultContent = ''
+        if (isCountResult) {
+          // Afficher la valeur du count
+          const countValue = response.data.data[0].count
+          resultContent = `✅ Résultat : ${countValue} ligne(s)\n\n`
+        } else {
+          // Afficher le nombre de lignes normalement
+          const limitedText = response.data.limited ? ' (limité à 1000 lignes)' : ''
+          resultContent = `✅ Résultat : ${response.data.total_rows} ligne(s)${limitedText}\n\n`
+        }
+        
         resultContent += `Code Polars généré :\n\`\`\`python\n${response.data.polars_code}\n\`\`\`\n\n`
         resultContent += `Colonnes : ${response.data.columns.join(', ')}`
 
