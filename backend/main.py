@@ -481,6 +481,12 @@ Si la requête ne concerne PAS la manipulation de données, référence des colo
 "doublons" → df = df.unique()
 "10 premières lignes" → df = df.head(10)
 
+=== TRANSFORMATIONS COMPLEXES ===
+Extraction regex : df = df.with_columns(pl.col("adresse").str.extract(r"(\d{5})").alias("code_postal"))
+Formatage téléphone : df = df.with_columns(pl.col("tel").str.replace_all(r"^0", "+33 ").alias("tel_formate"))
+Mapping conditionnel : df = df.with_columns(pl.when(pl.col("cp") == "75001").then("Paris").otherwise("Autre").alias("ville"))
+Copie colonne : df = df.with_columns(pl.col("source").alias("target"))
+
 === CHECKLIST ===
 1. Hors scope ? → "REFUS: [raison]"
 2. Colonnes existent ? → Vérifier la liste
