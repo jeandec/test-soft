@@ -168,13 +168,19 @@ RÈGLES IMPORTANTES :
 5. Le code doit être exécutable directement
 6. Ne génère QUE des opérations de lecture/transformation de données (pas d'écriture, pas d'imports système)
 7. **CRITIQUE** : Le code DOIT toujours terminer par une assignation `df = ...` pour que le résultat soit un DataFrame
-8. **POUR LES OPÉRATIONS QUI RETOURNENT UN SCALAIRE** (count, sum, mean, etc.), utilise select() ou agg() pour créer un DataFrame :
+8. **POUR COMPTER LES LIGNES** (après un filtre ou sur tout le DataFrame) :
    - ❌ MAUVAIS : `df.filter(...).count()` → retourne un scalaire
-   - ✅ BON : `df = df.filter(...).select(pl.len().alias("count"))` → retourne un DataFrame
-   - ✅ BON : `df = df.agg(pl.count().alias("count"))` → retourne un DataFrame
+   - ❌ MAUVAIS : `df.filter(...).select(pl.count().alias("count"))` → pl.count() ne fonctionne PAS dans select() sans group_by
+   - ✅ BON : `df = df.filter(...).select(pl.len().alias("count"))` → compte les lignes après filtre
+   - ✅ BON : `df = df.filter(...).agg(pl.count().alias("count"))` → compte les lignes après filtre
+   - ✅ BON : `df = df.select(pl.len().alias("count"))` → compte toutes les lignes
+9. **POUR LES AUTRES AGRÉGATIONS** (sum, mean, max, min, etc.) :
    - ✅ BON : `df = df.agg(pl.sum("col").alias("total"), pl.mean("col").alias("moyenne"))` → retourne un DataFrame
-9. Exemples de bonnes pratiques :
-   - Compter : `df = df.select(pl.len().alias("count"))`
+   - ✅ BON : `df = df.group_by("col").agg(pl.count().alias("count"))` → compte par groupe
+10. Exemples de bonnes pratiques :
+   - Compter toutes les lignes : `df = df.select(pl.len().alias("count"))`
+   - Compter après filtre : `df = df.filter(pl.col("first_name") == "Marie").select(pl.len().alias("count"))`
+   - Compter avec agg : `df = df.filter(pl.col("first_name") == "Marie").agg(pl.count().alias("count"))`
    - Agrégations : `df = df.agg([pl.sum("col").alias("total"), pl.mean("col").alias("moyenne")])`
    - Premières lignes : `df = df.head(n)`
    - Filtrage : `df = df.filter(...)`
