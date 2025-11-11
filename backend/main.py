@@ -245,6 +245,7 @@ filter, select, sort, group_by, agg, join, with_columns, head, tail, limit, dist
    Pour les agrégations avec group_by :
    ✅ df = df.group_by("categorie").agg(pl.count().alias("count"))
    ✅ df = df.group_by("categorie").agg(pl.col("montant").cast(pl.Float64).sum().alias("total"))  # Utiliser .sum() sur l'Expr
+   ✅ df = df.group_by("secteur").agg(pl.col("chiffre_affaire").cast(pl.Float64).sum().alias("total_ca"))  # Exemple complet
    
    IMPORTANT : Les colonnes numériques sont en STRING. Syntaxe correcte :
    - pl.col("colonne").cast(pl.Float64).sum() → CORRECT (cast puis .sum() sur l'Expr)
