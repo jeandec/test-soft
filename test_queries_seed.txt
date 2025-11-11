@@ -1,0 +1,200 @@
+trie par chiffre d'affaire décroissant
+trie par date de création
+lignes vides
+combien de personnes à Lyon
+compte les Paul
+les 5 premières entrées
+filtre les personnes de plus de 30 ans, trie par age et affiche les 10 premières
+chiffre d'affaire minimum
+les 50 premières entrées
+affiche les lignes où code postal est vide
+nombre de lignes dans Lyon
+affiche les entreprises avec CA supérieur à 50000
+montre les entreprises de Lyon
+combien de lignes avec first_name égal à Marie
+filtre les lignes où first_name est Jean
+donne les personnes entre 30 et 50 ans
+montre les colonnes entreprise et secteur
+plus âgé
+somme du chiffre d'affaire
+groupe par secteur et somme le chiffre d'affaire
+filtre les lignes où first_name est Pierre
+trie par chiffre d'affaire
+filtre Lyon, groupe par secteur et compte
+CA moyen
+lignes avec city égal à Paris
+moyenne du CA par ville
+trie par ville
+affiche les personnes à Paris
+affiche les lignes où le statut est actif
+combien de Paul
+affiche uniquement les colonnes nom et email
+plus jeune
+filtre les lignes où la ville est Lyon
+montre les 5 premiers résultats
+affiche les 50 premières lignes
+montre les commandes récentes
+qui a le salaire le plus élevé ?
+salaire moyen
+filtre les lignes où la ville est Toulouse
+nombre de personnes qui s'appellent Marie
+nombre d'entreprises
+compte les Sophie
+affiche nom, email et téléphone
+premières 10 lignes
+montre les 20 premiers résultats
+affiche les lignes où le statut est en cours
+filtre les lignes où la ville est Nice
+filtre Toulouse
+trie par score décroissant
+montre seulement first_name et last_name
+affiche les personnes à Nice
+somme du CA par secteur
+combien de lignes à Paris
+compte par secteur
+filtre Paris et trie par age
+total des commandes
+doublons
+combien de personnes à Paris
+montre les 100 premiers résultats
+montre les entreprises de Nice
+affiche les personnes à Toulouse
+combien de personnes
+nombre de lignes dans Paris
+affiche les personnes âgées de plus de 40 ans
+nombre de lignes par ville
+montre les 50 premiers résultats
+valeurs nulles
+compte le nombre de lignes
+total de lignes
+nombre d'entreprises à Lyon
+affiche les personnes à Marseille
+sélectionne les colonnes ville et code postal
+montre les entreprises du BTP
+filtre les lignes où chiffre d'affaire est supérieur à 100000
+montre les entreprises de Toulouse
+filtre Reims
+filtre les lignes où age est entre 30 et 50
+age moyen
+premières 5 lignes
+filtre les personnes de plus de 25 ans
+nombre de lignes dans Reims
+trie par score
+les 20 premières entrées
+combien de lignes au total
+compte les Jean
+donne-moi les 10 meilleurs scores
+montre les personnes qui s'appellent Pierre
+combien de personnes à Reims
+groupe par ville et compte
+quelles sont les villes les plus représentées ?
+affiche les Jean
+filtre les personnes de plus de 30 ans à Paris
+filtre les personnes de plus de 30 ans et trie par salaire
+montre les personnes qui s'appellent Jean
+quelles entreprises ont le plus gros CA ?
+moyenne du chiffre d'affaire
+compte les lignes où la ville est Reims
+dernières 20 lignes
+compte les lignes où la ville est Paris
+filtre les lignes où first_name est Marie
+affiche les Pierre
+montre les 5 derniers résultats
+quels sont les statuts disponibles ?
+filtre les lignes sans téléphone
+quelles sont les entreprises à Paris ?
+nombre total de lignes
+les plus récents en premier
+filtre les lignes où la ville est Paris
+filtre les lignes avec status égal à en cours
+compte les Marie
+combien d'entreprises
+nombre de personnes qui s'appellent Sophie
+affiche les 20 premières lignes triées par date décroissante
+affiche les lignes où le statut est terminé
+total du chiffre d'affaire
+combien de lignes à Marseille
+compte par ville
+filtre Nice
+qui sont les personnes les plus âgées ?
+nombre d'entreprises à Toulouse
+filtre les commandes de plus de 500 euros
+compte par statut
+les 10 premières entrées
+montre les entreprises de Marseille
+somme des montants
+combien de lignes
+filtre Marseille
+montre les personnes qui s'appellent Sophie
+affiche les 5 premières lignes où age est supérieur à 30
+combien de lignes avec first_name égal à Jean
+nombre de lignes dans Marseille
+nombre de personnes qui s'appellent Jean
+nombre de clients
+trie par date
+moyenne du salaire pour les personnes de plus de 40 ans
+filtre les clients avec status terminé et age supérieur à 40
+combien de Marie
+les 100 premières entrées
+montre les lignes avec age inférieur à 50
+affiche les Marie
+montre les personnes qui s'appellent Marie
+affiche les lignes où age est supérieur à 25 et ville est Lyon
+montre les entreprises de Reims
+lignes avec city égal à Toulouse
+nombre d'entrées
+compte les lignes où la ville est Toulouse
+filtre les lignes avec status égal à actif
+compte les Pierre
+filtre Paris et affiche les 10 premières lignes
+affiche les lignes où age est supérieur à 30
+premières 50 lignes
+montre les lignes avec date invalide
+combien de Jean
+trie par age décroissant
+trie par nom
+affiche les lignes à Lyon triées par date
+trie par montant
+moyenne du montant de commande
+trie par date de création décroissante
+combien de personnes habitent à Lyon ?
+quels sont les secteurs les plus représentés ?
+compte par ville et trie par nombre décroissant
+age minimum
+moyenne de l'age
+filtre Lyon
+combien de clients
+compte les lignes à Paris avec status actif
+combien de lignes à Reims
+compte toutes les lignes
+sélectionne age, ville et salaire
+age maximum
+filtre les lignes où la ville est Marseille
+lignes avec city égal à Lyon
+combien de personnes à Toulouse
+trie par age
+filtre Paris, groupe par secteur et calcule la moyenne du CA
+premières 20 lignes
+combien de clients par secteur ?
+lignes avec city égal à Reims
+nombre de personnes
+affiche les Sophie
+filtre les lignes avec status égal à terminé
+combien de lignes avec first_name égal à Sophie
+montre les lignes où montant_commande est supérieur à 1000
+nombre d'entreprises à Reims
+combien de Pierre
+premières 100 lignes
+montre les entreprises actives à Marseille
+groupe par secteur et compte
+filtre Paris
+lignes avec city égal à Marseille
+combien de lignes avec first_name égal à Paul
+affiche les 5 premières lignes
+CA le plus élevé
+nombre d'entreprises à Marseille
+montre-moi les clients actifs
+combien de Sophie
+affiche les 10 dernières lignes
+nombre de personnes qui s'appellent Pierre
+affiche les 20 premières lignes

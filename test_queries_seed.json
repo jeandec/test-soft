@@ -1,0 +1,1006 @@
+{
+  "total": 200,
+  "description": "Seed de 200 requêtes disparates d'apparence humaine pour tester le moteur",
+  "queries": [
+    {
+      "id": 1,
+      "query": "trie par chiffre d'affaire décroissant",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 2,
+      "query": "trie par date de création",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 3,
+      "query": "lignes vides",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 4,
+      "query": "combien de personnes à Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 5,
+      "query": "compte les Paul",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 6,
+      "query": "les 5 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 7,
+      "query": "filtre les personnes de plus de 30 ans, trie par age et affiche les 10 premières",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 8,
+      "query": "chiffre d'affaire minimum",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 9,
+      "query": "les 50 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 10,
+      "query": "affiche les lignes où code postal est vide",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 11,
+      "query": "nombre de lignes dans Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 12,
+      "query": "affiche les entreprises avec CA supérieur à 50000",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 13,
+      "query": "montre les entreprises de Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 14,
+      "query": "combien de lignes avec first_name égal à Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 15,
+      "query": "filtre les lignes où first_name est Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 16,
+      "query": "donne les personnes entre 30 et 50 ans",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 17,
+      "query": "montre les colonnes entreprise et secteur",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 18,
+      "query": "plus âgé",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 19,
+      "query": "somme du chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 20,
+      "query": "groupe par secteur et somme le chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 21,
+      "query": "filtre les lignes où first_name est Pierre",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 22,
+      "query": "trie par chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 23,
+      "query": "filtre Lyon, groupe par secteur et compte",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 24,
+      "query": "CA moyen",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 25,
+      "query": "lignes avec city égal à Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 26,
+      "query": "moyenne du CA par ville",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 27,
+      "query": "trie par ville",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 28,
+      "query": "affiche les personnes à Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 29,
+      "query": "affiche les lignes où le statut est actif",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 30,
+      "query": "combien de Paul",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 31,
+      "query": "affiche uniquement les colonnes nom et email",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 32,
+      "query": "plus jeune",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 33,
+      "query": "filtre les lignes où la ville est Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 34,
+      "query": "montre les 5 premiers résultats",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 35,
+      "query": "affiche les 50 premières lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 36,
+      "query": "montre les commandes récentes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 37,
+      "query": "qui a le salaire le plus élevé ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 38,
+      "query": "salaire moyen",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 39,
+      "query": "filtre les lignes où la ville est Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 40,
+      "query": "nombre de personnes qui s'appellent Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 41,
+      "query": "nombre d'entreprises",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 42,
+      "query": "compte les Sophie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 43,
+      "query": "affiche nom, email et téléphone",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 44,
+      "query": "premières 10 lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 45,
+      "query": "montre les 20 premiers résultats",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 46,
+      "query": "affiche les lignes où le statut est en cours",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 47,
+      "query": "filtre les lignes où la ville est Nice",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 48,
+      "query": "filtre Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 49,
+      "query": "trie par score décroissant",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 50,
+      "query": "montre seulement first_name et last_name",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 51,
+      "query": "affiche les personnes à Nice",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 52,
+      "query": "somme du CA par secteur",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 53,
+      "query": "combien de lignes à Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 54,
+      "query": "compte par secteur",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 55,
+      "query": "filtre Paris et trie par age",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 56,
+      "query": "total des commandes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 57,
+      "query": "doublons",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 58,
+      "query": "combien de personnes à Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 59,
+      "query": "montre les 100 premiers résultats",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 60,
+      "query": "montre les entreprises de Nice",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 61,
+      "query": "affiche les personnes à Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 62,
+      "query": "combien de personnes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 63,
+      "query": "nombre de lignes dans Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 64,
+      "query": "affiche les personnes âgées de plus de 40 ans",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 65,
+      "query": "nombre de lignes par ville",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 66,
+      "query": "montre les 50 premiers résultats",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 67,
+      "query": "valeurs nulles",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 68,
+      "query": "compte le nombre de lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 69,
+      "query": "total de lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 70,
+      "query": "nombre d'entreprises à Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 71,
+      "query": "affiche les personnes à Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 72,
+      "query": "sélectionne les colonnes ville et code postal",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 73,
+      "query": "montre les entreprises du BTP",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 74,
+      "query": "filtre les lignes où chiffre d'affaire est supérieur à 100000",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 75,
+      "query": "montre les entreprises de Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 76,
+      "query": "filtre Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 77,
+      "query": "filtre les lignes où age est entre 30 et 50",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 78,
+      "query": "age moyen",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 79,
+      "query": "premières 5 lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 80,
+      "query": "filtre les personnes de plus de 25 ans",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 81,
+      "query": "nombre de lignes dans Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 82,
+      "query": "trie par score",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 83,
+      "query": "les 20 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 84,
+      "query": "combien de lignes au total",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 85,
+      "query": "compte les Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 86,
+      "query": "donne-moi les 10 meilleurs scores",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 87,
+      "query": "montre les personnes qui s'appellent Pierre",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 88,
+      "query": "combien de personnes à Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 89,
+      "query": "groupe par ville et compte",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 90,
+      "query": "quelles sont les villes les plus représentées ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 91,
+      "query": "affiche les Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 92,
+      "query": "filtre les personnes de plus de 30 ans à Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 93,
+      "query": "filtre les personnes de plus de 30 ans et trie par salaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 94,
+      "query": "montre les personnes qui s'appellent Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 95,
+      "query": "quelles entreprises ont le plus gros CA ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 96,
+      "query": "moyenne du chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 97,
+      "query": "compte les lignes où la ville est Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 98,
+      "query": "dernières 20 lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 99,
+      "query": "compte les lignes où la ville est Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 100,
+      "query": "filtre les lignes où first_name est Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 101,
+      "query": "affiche les Pierre",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 102,
+      "query": "montre les 5 derniers résultats",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 103,
+      "query": "quels sont les statuts disponibles ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 104,
+      "query": "filtre les lignes sans téléphone",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 105,
+      "query": "quelles sont les entreprises à Paris ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 106,
+      "query": "nombre total de lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 107,
+      "query": "les plus récents en premier",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 108,
+      "query": "filtre les lignes où la ville est Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 109,
+      "query": "filtre les lignes avec status égal à en cours",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 110,
+      "query": "compte les Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 111,
+      "query": "combien d'entreprises",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 112,
+      "query": "nombre de personnes qui s'appellent Sophie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 113,
+      "query": "affiche les 20 premières lignes triées par date décroissante",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 114,
+      "query": "affiche les lignes où le statut est terminé",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 115,
+      "query": "total du chiffre d'affaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 116,
+      "query": "combien de lignes à Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 117,
+      "query": "compte par ville",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 118,
+      "query": "filtre Nice",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 119,
+      "query": "qui sont les personnes les plus âgées ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 120,
+      "query": "nombre d'entreprises à Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 121,
+      "query": "filtre les commandes de plus de 500 euros",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 122,
+      "query": "compte par statut",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 123,
+      "query": "les 10 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 124,
+      "query": "montre les entreprises de Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 125,
+      "query": "somme des montants",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 126,
+      "query": "combien de lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 127,
+      "query": "filtre Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 128,
+      "query": "montre les personnes qui s'appellent Sophie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 129,
+      "query": "affiche les 5 premières lignes où age est supérieur à 30",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 130,
+      "query": "combien de lignes avec first_name égal à Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 131,
+      "query": "nombre de lignes dans Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 132,
+      "query": "nombre de personnes qui s'appellent Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 133,
+      "query": "nombre de clients",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 134,
+      "query": "trie par date",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 135,
+      "query": "moyenne du salaire pour les personnes de plus de 40 ans",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 136,
+      "query": "filtre les clients avec status terminé et age supérieur à 40",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 137,
+      "query": "combien de Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 138,
+      "query": "les 100 premières entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 139,
+      "query": "montre les lignes avec age inférieur à 50",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 140,
+      "query": "affiche les Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 141,
+      "query": "montre les personnes qui s'appellent Marie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 142,
+      "query": "affiche les lignes où age est supérieur à 25 et ville est Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 143,
+      "query": "montre les entreprises de Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 144,
+      "query": "lignes avec city égal à Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 145,
+      "query": "nombre d'entrées",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 146,
+      "query": "compte les lignes où la ville est Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 147,
+      "query": "filtre les lignes avec status égal à actif",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 148,
+      "query": "compte les Pierre",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 149,
+      "query": "filtre Paris et affiche les 10 premières lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 150,
+      "query": "affiche les lignes où age est supérieur à 30",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 151,
+      "query": "premières 50 lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 152,
+      "query": "montre les lignes avec date invalide",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 153,
+      "query": "combien de Jean",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 154,
+      "query": "trie par age décroissant",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 155,
+      "query": "trie par nom",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 156,
+      "query": "affiche les lignes à Lyon triées par date",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 157,
+      "query": "trie par montant",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 158,
+      "query": "moyenne du montant de commande",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 159,
+      "query": "trie par date de création décroissante",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 160,
+      "query": "combien de personnes habitent à Lyon ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 161,
+      "query": "quels sont les secteurs les plus représentés ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 162,
+      "query": "compte par ville et trie par nombre décroissant",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 163,
+      "query": "age minimum",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 164,
+      "query": "moyenne de l'age",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 165,
+      "query": "filtre Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 166,
+      "query": "combien de clients",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 167,
+      "query": "compte les lignes à Paris avec status actif",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 168,
+      "query": "combien de lignes à Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 169,
+      "query": "compte toutes les lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 170,
+      "query": "sélectionne age, ville et salaire",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 171,
+      "query": "age maximum",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 172,
+      "query": "filtre les lignes où la ville est Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 173,
+      "query": "lignes avec city égal à Lyon",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 174,
+      "query": "combien de personnes à Toulouse",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 175,
+      "query": "trie par age",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 176,
+      "query": "filtre Paris, groupe par secteur et calcule la moyenne du CA",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 177,
+      "query": "premières 20 lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 178,
+      "query": "combien de clients par secteur ?",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 179,
+      "query": "lignes avec city égal à Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 180,
+      "query": "nombre de personnes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 181,
+      "query": "affiche les Sophie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 182,
+      "query": "filtre les lignes avec status égal à terminé",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 183,
+      "query": "combien de lignes avec first_name égal à Sophie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 184,
+      "query": "montre les lignes où montant_commande est supérieur à 1000",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 185,
+      "query": "nombre d'entreprises à Reims",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 186,
+      "query": "combien de Pierre",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 187,
+      "query": "premières 100 lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 188,
+      "query": "montre les entreprises actives à Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 189,
+      "query": "groupe par secteur et compte",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 190,
+      "query": "filtre Paris",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 191,
+      "query": "lignes avec city égal à Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 192,
+      "query": "combien de lignes avec first_name égal à Paul",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 193,
+      "query": "affiche les 5 premières lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 194,
+      "query": "CA le plus élevé",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 195,
+      "query": "nombre d'entreprises à Marseille",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 196,
+      "query": "montre-moi les clients actifs",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 197,
+      "query": "combien de Sophie",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 198,
+      "query": "affiche les 10 dernières lignes",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 199,
+      "query": "nombre de personnes qui s'appellent Pierre",
+      "filename": "large_dataset_50k.parquet"
+    },
+    {
+      "id": 200,
+      "query": "affiche les 20 premières lignes",
+      "filename": "large_dataset_50k.parquet"
+    }
+  ]
+}
