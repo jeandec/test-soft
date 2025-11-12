@@ -1,15 +1,36 @@
 # Parquet Viewer
 
-Application web pour visualiser et explorer des fichiers Parquet avec un tableur interactif et un assistant de chat.
+Application web pour visualiser et explorer des fichiers Parquet avec un tableur interactif et un assistant de chat alimenté par Claude (Anthropic).
+
+## 🎉 Refactoring Complet
+
+**Le projet a été entièrement refactorisé !** Voir [REFACTORING.md](./REFACTORING.md) pour les détails.
 
 ## Structure du projet
 
 ```
 test-soft/
-├── backend/          # API FastAPI
-├── frontend/         # Application React + Vite
-├── parquet/          # Fichiers Parquet générés
-└── *.csv            # Fichiers CSV sources
+├── backend/
+│   ├── app/                    # Application modulaire
+│   │   ├── models/            # Modèles Pydantic
+│   │   ├── routes/            # Routes API
+│   │   ├── services/          # Logique métier
+│   │   ├── utils/             # Utilitaires
+│   │   ├── prompts/           # Prompts système
+│   │   ├── config.py          # Configuration
+│   │   └── main.py            # Point d'entrée FastAPI
+│   ├── run.py                 # Démarrage application
+│   └── requirements.txt
+├── frontend/
+│   └── src/
+│       ├── api/               # Service API
+│       ├── config/            # Configuration
+│       ├── types/             # Types TypeScript
+│       ├── hooks/             # Hooks personnalisés
+│       ├── utils/             # Utilitaires
+│       └── components/        # Composants React
+├── parquet/                   # Fichiers Parquet générés
+└── *.csv                      # Fichiers CSV sources
 ```
 
 ## Installation
@@ -21,6 +42,10 @@ cd backend
 python3 -m venv venv
 source venv/bin/activate  # Sur Windows: venv\Scripts\activate
 pip install -r requirements.txt
+
+# Configurer la clé API Claude
+cp .env.example .env
+# Éditer .env et ajouter votre ANTHROPIC_API_KEY
 ```
 
 ### Frontend
@@ -37,7 +62,7 @@ npm install
 ```bash
 cd backend
 source venv/bin/activate
-python main.py
+python run.py
 ```
 
 Le serveur API sera accessible sur `http://localhost:8000`
